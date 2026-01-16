@@ -1,28 +1,60 @@
-# (Odyssey Course) Intro to GraphQL with TypeScript
+# Apollo Server & GraphQL TypeScript Project
 
-Welcome to the starter code for **Intro to GraphQL with TypeScript**. You can find the [course lessons and instructions](https://apollographql.com/tutorials/intro-typescript) on Odyssey, [Apollo](https://apollographql.com)'s learning platform.
+This project implements a GraphQL API using **Apollo Server** and **TypeScript**. It serves as a practical example of building a type-safe GraphQL server, originating from the [Appolo learning platform](https://apollographql.com/tutorials/intro-typescript).
 
-## How to use this repo
+## Technology Stack
 
-The course will walk you step by step on what to do. This codebase is the starting point of your journey!
+- **[Apollo Server](https://www.apollographql.com/docs/apollo-server/):** The core library for building the GraphQL server.
+- **[GraphQL](https://graphql.org/):** The query language for the API.
+- **[TypeScript](https://www.typescriptlang.org/):** Ensures type safety across resolvers and data sources.
+- **[GraphQL Code Generator](https://the-guild.dev/graphql/codegen):** Automatically generates TypeScript types from your GraphQL schema (`src/schema.graphql`).
+- **[Apollo REST DataSource](https://www.apollographql.com/docs/apollo-server/data/fetching-rest/):** efficient handling of data fetching from REST APIs.
 
-Navigate to the root of the project directory, and run the following commands.
+## Configuration & Setup
 
+### Prerequisites
+Ensure you have **Node.js** (version 18.0 or higher) installed on your machine.
+
+### Installation
+Clone the repository and install the dependencies:
+
+```bash
+npm install
 ```
-npm install && npm run dev
+
+### Development
+To start the development server with hot-reloading (using `ts-node-dev`):
+
+```bash
+npm run dev
+```
+The server will usually start at `http://localhost:4000`. You can open this URL in your browser to access the **Apollo Sandbox** for testing queries.
+
+### Type Generation
+This project uses **GraphQL Code Generator** to create TypeScript types based on your schema. Whenever you modify `src/schema.graphql`, run:
+
+```bash
+npm run generate
+```
+This updates the types in `src/graphql.d.ts` (or configured output), ensuring your resolvers are strongly typed.
+
+### Production Build
+To compile the TypeScript code and start the production server:
+
+```bash
+npm run start
 ```
 
-The `final` branch of this repo contains the final stage of the course, with all of the steps and code completed! If you get stuck, you can refer to it and compare your code.
+## Project Structure
 
-## Getting help
+- **`src/schema.graphql`**: The GraphQL schema definitions (types, queries, mutations).
+- **`src/resolvers.ts`**: The resolver functions that provide data for the schema fields.
+- **`src/datasources/`**: Contains data sources (e.g., REST API wrappers) to fetch data.
+- **`codegen.ts`**: Configuration for GraphQL Code Generator.
 
-This repo is _not regularly monitored_.
+## Useful Resources
 
-For any issues or problems concerning the course content, please refer to the [Odyssey topic in our community forums](https://community.apollographql.com/tags/c/help/6/odyssey). You can also [join the Apollo Discord](https://discord.gg/graphos).
-
-
-## Reference documentation
-
-For further reference, please consider the following sections:
-
-* [Official TypeScript documentation](https://www.typescriptlang.org/docs/)
+- [Apollo Server Documentation](https://www.apollographql.com/docs/apollo-server/)
+- [GraphQL Code Generator Docs](https://the-guild.dev/graphql/codegen)
+- [Official TypeScript Documentation](https://www.typescriptlang.org/docs/)
+- [Apollo Odyssey Courses](https://apollographql.com/tutorials/)
