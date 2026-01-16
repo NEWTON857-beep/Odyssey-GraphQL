@@ -2,6 +2,7 @@
 type Listing {
   id: ID!
   title: String!
+  description: String!
   numOfBeds: Int
   costPerNight: Float
   closedForBookings: Boolean
@@ -10,4 +11,6 @@ type Listing {
 type Query {
     "Retrieve all featured listings"
     featuredListings: [Listing!]!
+    "Returns the details of a specific listing by its ID" 
+    listing(id: ID!): Listing
 }

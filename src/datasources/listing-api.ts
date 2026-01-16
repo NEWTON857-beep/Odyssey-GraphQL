@@ -7,4 +7,8 @@ export class ListingAPI extends RESTDataSource {
     getFeaturedListings(): Promise<Listing[]> {
         return this.get<Listing[]>('featured-listings');
     }
+    getListing(listingId: string): Promise<Listing> {
+        //TODO: Implement this method to fetch a specific listing by its ID
+        return this.get<Listing>(`listings/${listingId}`);
+    }
 }
